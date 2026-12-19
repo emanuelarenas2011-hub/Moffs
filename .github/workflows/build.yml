@@ -14,6 +14,23 @@ jobs:
       - uses: actions/checkout@v4
       - name: Abrir el zip
         run: unzip -o MOFF_Android_proyecto_actualizado.zip
+      - name: Arreglar version de Java
+        run: |
+          cat >> MOFF_Android/app/build.gradle.kts <<'EOF'
+
+          android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+          }
+
+          kotlin {
+              compilerOptions {
+                  jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+              }
+          }
+          EOF
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
